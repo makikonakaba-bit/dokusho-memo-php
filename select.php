@@ -46,6 +46,15 @@ foreach ($memos as $memo) {
   $months[$month][] = $memo;
 }
 
+// お知らせの一覧（insert.php・update.php・delete.php から、?msg=○○ でもどってくる）
+$messages = [
+  'saved'   => 'メモを書きとめました。',
+  'fixed'   => 'メモを直しました。',
+  'deleted' => 'メモを消しました。',
+  'cover'   => 'メモは書きとめました。画像は、しまえませんでした。JPEG・PNG・WebP の画像でためしてください。',
+];
+$msg = $_GET['msg'] ?? '';
+
 // 前に読んだ一冊を、くじ引きで選んで $remember に入れる
 $stmt = $pdo->prepare('SELECT * FROM dokusho_memos WHERE user_id = :user_id AND read_date < :today ORDER BY RAND() LIMIT 1');
 $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
@@ -87,30 +96,38 @@ if ($remember !== false) {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ことのは図書館・読書メモ（PHP版）｜読み返す</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
   <header class="head">
-    <h1>ことのは図書館</h1>
+    <p class="brand">ことのは図書館</p>
     <nav class="tabs">
       <a href="index.php">書く</a>
-      <a href="select.php" class="now">読み返す</a>
+      <a href="select.php" class="now" aria-current="page">読み返す</a>
       <a href="tsundoku.php">積読リスト</a>
     </nav>
-    <p class="who"><?= h($_SESSION['name']) ?>さん　<a href="logout.php">ログアウト</a></p>
+    <p class="who"><?= h($_SESSION['name']) ?>さん <a href="logout.php">ログアウト</a></p>
   </header>
 
-  <?php if (($_GET['msg'] ?? '') === 'cover'): ?>
-    <p class="msg">メモは書きとめました。画像は、しまえませんでした。JPEG・PNG・WebP の画像でためしてください。</p>
+  <h1>読み返す</h1>
+
+  <?php if (is_string($msg) && isset($messages[$msg])): ?>
+    <p class="msg" role="status"><?= h($messages[$msg]) ?></p>
   <?php endif; ?>
 
   <form method="GET" action="select.php" class="line-form">
-    <input type="search" name="word" value="<?= h($_GET['word'] ?? '') ?>" placeholder="例：言語化">
+    <label>メモをさがす
+      <input type="search" name="word" value="<?= h($_GET['word'] ?? '') ?>" placeholder="本の名前や、書いた言葉">
+    </label>
     <button type="submit">さがす</button>
   </form>
 
   <?php if ($word !== ''): ?>
-    <p>「<?= h($word) ?>」でさがしました：<?= count($memos) ?>件　<a href="select.php">全部のメモを見る</a></p>
+    <p>「<?= h($word) ?>」のメモは、<?= count($memos) > 0 ? count($memos) . '冊ありました。' : '見つかりませんでした。短い言葉にすると、見つかることがあります。' ?></p>
+    <p class="next"><a class="small" href="select.php">全部のメモを見る</a></p>
+  <?php elseif ($memos === []): ?>
+    <p>まだ、メモがありません。はじめの一冊を書くと、ここに本だなができます。</p>
+    <p class="next"><a class="small main" href="index.php">はじめの一冊を書く</a></p>
   <?php endif; ?>
   <?php // 前に読んだ一冊を、思い出す ?>
   <?php if ($word === '' && $remember !== false): ?>
@@ -118,7 +135,7 @@ if ($remember !== false) {
       <h2>前に読んだ一冊を、思い出す</h2>
       <p class="book">『<?= h($remember['title']) ?>』</p>
       <p class="sub"><?= h($remember['author']) ?></p>
-      <p><?= h($ask) ?>ひと呼吸おいて、思い出してみましょう。</p>
+      <p class="ask"><?= h($ask) ?>ひと呼吸おいて、思い出してみましょう。</p>
       <?php if ($hint !== ''): ?>
         <details>
           <summary>ヒントを見る</summary>
@@ -127,71 +144,94 @@ if ($remember !== false) {
       <?php endif; ?>
       <div class="buttons">
         <button type="button" class="small" popovertarget="memo-<?= h($remember['id']) ?>">メモをひらく</button>
-        <a class="small" href="select.php">ほかの本</a>
+        <a class="small" href="select.php">ほかの本にする</a>
       </div>
     </div>
+  <?php endif; ?>
+
+  <?php if ($memos !== []): ?>
+    <p class="guide">表紙を押すと、メモがひらきます。直すのも、そこからできます。</p>
   <?php endif; ?>
 
   <?php // ⑤ 月ごとの棚に、メモを本の表紙として並べる（foreach と h() を使う） ?>
   <?php foreach ($months as $month => $month_memos): ?>
     <details class="month" open>
-      <summary><?= h($month) ?>の棚（<?= count($month_memos) ?>件）</summary>
+      <summary><?= h($month) ?><small><?= count($month_memos) ?>冊</small></summary>
       <div class="shelf">
         <?php foreach ($month_memos as $memo): ?>
           <?php // 表紙：押すと、下の「ひらいたメモ」が出る（popovertarget と id を同じ名前にする） ?>
           <button type="button" class="cover c<?= crc32($memo['title']) % 6 ?><?= $memo['cover'] !== '' ? ' has-img' : '' ?>" popovertarget="memo-<?= h($memo['id']) ?>">
-            <span class="cover-date"><?= date('n/j', strtotime($memo['read_date'])) ?></span>
+            <span class="cover-date"><?= date('n月j日', strtotime($memo['read_date'])) ?></span>
             <?php if ($memo['cover'] !== ''): ?>
-              <img src="covers/<?= h($memo['cover']) ?>" alt="<?= h($memo['title']) ?>">
+              <span class="cover-title"><?= h($memo['title']) ?></span>
+              <img src="covers/<?= h($memo['cover']) ?>" alt="">
             <?php else: ?>
               <span class="cover-title"><?= h($memo['title']) ?></span>
               <span class="cover-author"><?= h($memo['author']) ?></span>
             <?php endif; ?>
             <?php if ($memo['impress'] !== ''): ?>
-              <span class="obi"><?= h($memo['impress']) ?></span>
+              <span class="obi"><span class="obi-text"><?= h($memo['impress']) ?></span></span>
             <?php endif; ?>
           </button>
-
-          <?php // ひらいたメモ：ふだんはかくれている ?>
-          <div class="sheet" id="memo-<?= h($memo['id']) ?>" popover>
-            <h2><?= h($memo['title']) ?></h2>
-            <p class="sub"><?= h($memo['read_date']) ?>　<?= h($memo['author']) ?>　<?= h($memo['kind']) ?></p>
-            <?php foreach ($fields as $key => $name): ?>
-              <?php if ($memo[$key] !== ''): ?>
-                <h3><?= $name ?></h3>
-                <p><?= nl2br(h($memo[$key])) ?></p>
-              <?php endif; ?>
-            <?php endforeach; ?>
-            <?php // ことのはとの対話（あるときだけ出す） ?>
-            <?php $talk = koto_open_talk($memo['koto']); ?>
-            <?php if ($talk !== []): ?>
-              <details class="talk">
-                <summary>ことのはとの対話</summary>
-                <?php foreach ($talk as $line): ?>
-                  <p class="talk-<?= h($line['who']) ?>"><?= nl2br(h($line['text'])) ?></p>
-                <?php endforeach; ?>
-              </details>
-            <?php endif; ?>
-            <div class="buttons">
-              <a class="small" href="detail.php?id=<?= h($memo['id']) ?>">直す</a>
-              <form method="POST" action="delete.php" onsubmit="return confirm('このメモを消しますか？ 消すと、元に戻せません。')">
-                <input type="hidden" name="id" value="<?= h($memo['id']) ?>">
-                <button type="submit" class="small">消す</button>
-              </form>
-              <button type="button" class="small" popovertarget="memo-<?= h($memo['id']) ?>">とじる</button>
-            </div>
-          </div>
         <?php endforeach; ?>
       </div>
     </details>
   <?php endforeach; ?>
+  <?php // ひらいたメモ：ふだんはかくれている。表紙を押すと出る ?>
+  <?php foreach ($memos as $memo): ?>
+    <div class="sheet" id="memo-<?= h($memo['id']) ?>" popover role="dialog" aria-modal="true" aria-labelledby="name-<?= h($memo['id']) ?>">
+      <h2 id="name-<?= h($memo['id']) ?>" tabindex="-1" autofocus><?= h($memo['title']) ?></h2>
+      <p class="sub"><?= date('Y年n月j日', strtotime($memo['read_date'])) ?>　<?= h($memo['author']) ?>　<?= h($memo['kind']) ?></p>
+      <?php foreach ($fields as $key => $name): ?>
+        <?php if ($memo[$key] !== ''): ?>
+          <h3><?= $name ?></h3>
+          <p><?= nl2br(h($memo[$key])) ?></p>
+        <?php endif; ?>
+      <?php endforeach; ?>
+      <?php // ことのはとの対話（あるときだけ出す） ?>
+      <?php $talk = koto_open_talk($memo['koto']); ?>
+      <?php if ($talk !== []): ?>
+        <details class="talk">
+          <summary>ことのはとの対話</summary>
+          <?php foreach ($talk as $line): ?>
+            <p class="talk-<?= h($line['who']) ?>"><?= nl2br(h($line['text'])) ?></p>
+          <?php endforeach; ?>
+        </details>
+      <?php endif; ?>
+      <div class="buttons">
+        <button type="button" class="small main" popovertarget="memo-<?= h($memo['id']) ?>">とじる</button>
+        <a class="small" href="detail.php?id=<?= h($memo['id']) ?>">直す</a>
+        <form method="POST" action="delete.php" onsubmit="return confirm('このメモを消しますか？ 消すと、元に戻せません。')">
+          <input type="hidden" name="id" value="<?= h($memo['id']) ?>">
+          <button type="submit" class="small danger">消す</button>
+        </form>
+      </div>
+    </div>
+  <?php endforeach; ?>
+
   <?php // 全部消す（メモがあって、言葉でさがしていないときだけ出す） ?>
   <?php if ($word === '' && count($memos) > 0): ?>
-    <form method="POST" action="delete_all.php" class="all" onsubmit="return confirm('自分のメモ<?= count($memos) ?>件と、表紙の画像を全部消しますか？ 消すと、元に戻せません。')">
-      <button type="submit" class="small">全部消す</button>
+    <details class="all">
+      <summary>メモを全部消したいとき</summary>
+      <p>自分のメモ<?= count($memos) ?>冊と、表紙の画像が全部消えます。元には戻せません。</p>
+    <form method="POST" action="delete_all.php" onsubmit="return confirm('自分のメモ<?= count($memos) ?>件と、表紙の画像を全部消しますか？ 消すと、元に戻せません。')">
+      <button type="submit" class="small danger">全部消す</button>
     </form>
+    </details>
   <?php endif; ?>
 
-  <footer class="foot"><a href="guide.php">使い方ガイド</a>　<a href="privacy.php">プライバシーポリシー</a>　<a href="contact.php">お問い合わせ</a></footer>
+  <footer class="foot"><a href="guide.php">使い方ガイド</a> <a href="privacy.php">プライバシーポリシー</a> <a href="contact.php">お問い合わせ</a></footer>
+  <script>
+    // メモがひらいているあいだは、うしろの画面へ移れないようにする
+    document.querySelectorAll('.sheet').forEach((sheet) => {
+      const lock = (on) => {
+        for (const part of document.body.children) {
+          if (part !== sheet) part.inert = on;
+        }
+      };
+      sheet.addEventListener('toggle', (e) => { if (e.newState === 'open') lock(true); });
+      sheet.addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') lock(false); });
+    });
+  </script>
 </body>
 </html>

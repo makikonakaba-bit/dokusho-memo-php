@@ -21,28 +21,28 @@ $msg = $_GET['msg'] ?? '';
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ことのは図書館・読書メモ（PHP版）｜会員になる</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
   <header class="head">
-    <h1>ことのは図書館</h1>
+    <p class="brand">ことのは図書館</p>
   </header>
-  <h2>会員になる</h2>
+  <h1>会員になる</h1>
 
   <?php if (isset($messages[$msg])): ?>
-    <p class="msg"><?= h($messages[$msg]) ?></p>
+    <p class="msg" role="status"><?= h($messages[$msg]) ?></p>
   <?php endif; ?>
 
   <?php if ($msg === 'done'): ?>
-    <p><a href="login.php">ログインへ進む</a></p>
+    <p><a class="small main" href="login.php">ログインへ進む</a></p>
   <?php else: ?>
     <form method="POST" action="signup_act.php" class="write member">
       <p>
-        <label for="name">名前（ログインのときに使います）</label>
+        <label for="name">名前<small>ログインのときに使います</small></label>
         <input type="text" id="name" name="name" maxlength="50" required autocomplete="username">
       </p>
       <p>
-        <label for="password">パスワード（8文字以上）</label>
+        <label for="password">パスワード<small>8文字以上</small></label>
         <input type="password" id="password" name="password" minlength="8" required autocomplete="new-password">
       </p>
       <p>
@@ -50,12 +50,13 @@ $msg = $_GET['msg'] ?? '';
         <input type="password" id="password2" name="password2" minlength="8" required autocomplete="new-password">
       </p>
       <p>
-        <label for="aikotoba">合言葉（知っている方だけが、会員になれます）</label>
+        <label for="aikotoba">合言葉<small>知っている方だけが、会員になれます</small></label>
         <input type="password" id="aikotoba" name="aikotoba" required autocomplete="off">
       </p>
       <button type="submit">登録する</button>
     </form>
+    <p class="next">もう会員の方は、<a href="login.php">ログイン</a>へ進んでください。</p>
   <?php endif; ?>
-  <footer class="foot"><a href="guide.php">使い方ガイド</a>　<a href="privacy.php">プライバシーポリシー</a>　<a href="contact.php">お問い合わせ</a></footer>
+  <footer class="foot"><a href="guide.php">使い方ガイド</a> <a href="privacy.php">プライバシーポリシー</a> <a href="contact.php">お問い合わせ</a></footer>
 </body>
 </html>

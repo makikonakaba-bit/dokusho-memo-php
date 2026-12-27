@@ -3,26 +3,36 @@
 
 const form = document.querySelector('.write');
 
-// ===== ① ５つの視点：ボタンを押した欄だけ開く =====
+// ===== ① ５つの視点：行を押すと、その下に書く欄がひらく =====
 const lenses = form.querySelectorAll('.lens');          // 視点の欄（class="lens" の5つ）
-const chips = document.createElement('div');            // ボタンを並べる場所
-chips.className = 'chips';
-lenses[0].before(chips);                                // 1つめの視点の欄の前に置く
+const lensButtons = [];                                 // 欄をひらくボタン（koto.js からも使う）
+form.classList.add('lenses-ready');
 
 lenses.forEach(function (lens) {
   const box = lens.querySelector('textarea');
-  const chip = document.createElement('button');
-  chip.type = 'button';                                 // 押しても、フォームを送らない
-  chip.textContent = lens.querySelector('label').textContent;   // 「比較」など
+  const button = document.createElement('button');
+  button.type = 'button';                               // 押しても、フォームを送らない
+  button.className = 'lens-open';
+  const name = document.createElement('b');             // 「比較」など
+  name.textContent = lens.querySelector('label').textContent;
+  const ask = document.createElement('span');           // 問いかけ
+  ask.className = 'q';
+  ask.textContent = lens.querySelector('.help').textContent;
+  const what = document.createElement('span');          // 押すとどうなるか
+  what.className = 'do';
+  button.append(name, ask, what);
+  lens.before(button);
 
-  // 開く・とじる
+  // ひらく・とじる
   function setOpen(open) {
     lens.hidden = !open;
-    chip.setAttribute('aria-expanded', open);
+    button.setAttribute('aria-expanded', open);
+    what.textContent = !open ? '書く' : (box.value === '' ? 'とじる' : '');
   }
-  setOpen(box.value !== '');                            // 書いてある欄は、はじめから開いておく
+  setOpen(box.value !== '');                            // 書いてある欄は、はじめからひらいておく
+  box.addEventListener('input', function () { setOpen(true); });
 
-  chip.addEventListener('click', function () {
+  button.addEventListener('click', function () {
     if (!lens.hidden && box.value === '') {
       setOpen(false);                                   // 空の欄は、もう一度押すと、とじる
     } else {
@@ -30,8 +40,11 @@ lenses.forEach(function (lens) {
       box.focus();
     }
   });
-  chips.append(chip);
+  lensButtons.push(button);
 });
+const lensesEnd = document.createElement('div');        // いちばん下の線
+lensesEnd.className = 'lenses-end';
+lenses[lenses.length - 1].after(lensesEnd);
 
 // ===== ② 声で書く：話した言葉が、その欄に入る =====
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;   // Chrome に入っている道具
@@ -145,4 +158,19 @@ cover.addEventListener('change', async function () {
     coverNote.textContent = 'この画像は使えませんでした。別の画像をえらんでください。';
   }
   send.disabled = false;
+});
+
+// ===== ⑤ タイトルが空のとき：送る前にお知らせを出して、タイトルの欄へもどる =====
+// （書いたものは、画面にそのまま残る。insert.php でも、もう一度確かめている）
+const bookTitle = document.getElementById('title');
+
+function askTitle(e) {
+  e.preventDefault();                                   // 送らない
+  alert('本のタイトルが、まだ書かれていません。\nタイトルを書いてから、もう一度押してください。');
+  bookTitle.focus();                                    // タイトルの欄へもどる
+}
+
+bookTitle.addEventListener('invalid', askTitle);        // 何も書いていないとき
+form.addEventListener('submit', function (e) {
+  if (bookTitle.value.trim() === '') askTitle(e);       // 空白だけのとき（trim は全角の空白も取る）
 });

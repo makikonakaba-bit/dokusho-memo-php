@@ -34,20 +34,20 @@ if ($memo === false) {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ことのは図書館・読書メモ（PHP版）｜直す</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=9">
-  <link rel="stylesheet" href="koto.css?v=2">
+  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="koto.css?v=3">
 </head>
 <body>
   <header class="head">
-    <h1>ことのは図書館</h1>
+    <p class="brand">ことのは図書館</p>
     <nav class="tabs">
       <a href="index.php">書く</a>
       <a href="select.php">読み返す</a>
       <a href="tsundoku.php">積読リスト</a>
     </nav>
-    <p class="who"><?= h($_SESSION['name']) ?>さん　<a href="logout.php">ログアウト</a></p>
+    <p class="who"><?= h($_SESSION['name']) ?>さん <a href="logout.php">ログアウト</a></p>
   </header>
-  <h2>メモを直す</h2>
+  <h1>メモを直す</h1>
 
   <?php 
   
@@ -56,54 +56,66 @@ if ($memo === false) {
     <input type="hidden" name="id" value="<?= h($memo['id']) ?>">
     <?php // しまってある対話（koto.js が読みこんで、続きから話せるようにする） ?>
     <input type="hidden" name="koto" value="<?= h($memo['koto']) ?>">
-    <p>
-      <label for="read_date">読んだ日</label>
+    <div class="field">
+      <label for="read_date">読んだ日<small>必ず書きます</small></label>
       <input type="date" id="read_date" name="read_date" value="<?= h($memo['read_date']) ?>" required>
-    </p>
-    <p>
-      <label for="title">本のタイトル</label>
+    </div>
+    <div class="field">
+      <label for="title">本のタイトル<small>必ず書きます</small></label>
       <input type="text" id="title" name="title" maxlength="200" value="<?= h($memo['title']) ?>" required>
-    </p>
-    <p>
+    </div>
+    <div class="field">
       <label for="author">著者</label>
       <input type="text" id="author" name="author" maxlength="200" value="<?= h($memo['author']) ?>">
-    </p>
-    <p>
-      読んだ形
+    </div>
+    <div class="field" role="radiogroup" aria-labelledby="kind-name">
+    <span class="name" id="kind-name">読んだ形</span>
+    <div class="choices">
       <label><input type="radio" name="kind" value="紙の本" <?= $memo['kind'] === '紙の本' ? 'checked' : '' ?>> 紙の本</label>
       <label><input type="radio" name="kind" value="Kindle" <?= $memo['kind'] === 'Kindle' ? 'checked' : '' ?>> Kindle</label>
-    </p>
-    <p>
-      <label for="cover">表紙の画像（変えるときだけ、えらびます）</label>
+    </div>
+  </div>
+    <div class="field">
+      <label for="cover">表紙の画像<small>変えるときだけ、えらびます</small></label>
       <?php if ($memo['cover'] !== ''): ?>
         <img class="now-cover" src="covers/<?= h($memo['cover']) ?>" alt="いまの表紙">
-        <label><input type="checkbox" name="cover_remove" value="1"> 画像を外す</label>
+        <label class="check"><input type="checkbox" name="cover_remove" value="1"> 画像を外す</label>
       <?php endif; ?>
       <input type="file" id="cover" name="cover" accept="image/*">
-    </p>
+    </div>
+    <h2>心に残ったこと</h2>
+    <p class="lead">書きたいところだけで大丈夫です。あとから書き足せます。</p>
+
+    <div class="field">
+      <label for="impress">ハイライト</label>
+      <p class="help">いちばん心に残ったことを、ひとこと。本だなの表紙にも出ます。</p>
+      <textarea id="impress" name="impress" rows="4"><?= h($memo['impress']) ?></textarea>
+    </div>
+
+    <h2>5つの視点</h2>
+    <p class="lead">問いに答えるように書くと、気づきが見えてきます。</p>
     <?php foreach (LENSES as $key => $lens): ?>
-      <p class="lens">
-        <label for="<?= $key ?>"><?= $lens[0] ?></label><br>
-        <?= $lens[1] ?><br>
-        <textarea id="<?= $key ?>" name="<?= $key ?>" rows="4" cols="50"><?= h($memo[$key]) ?></textarea>
-      </p>
+      <div class="lens">
+        <label for="<?= $key ?>"><?= $lens[0] ?></label>
+        <p class="help"><?= $lens[1] ?></p>
+        <textarea id="<?= $key ?>" name="<?= $key ?>" rows="4"><?= h($memo[$key]) ?></textarea>
+      </div>
     <?php endforeach; ?>
-    <p>
-      <label for="impress">ハイライト</label><br>
-      <textarea id="impress" name="impress" rows="4" cols="50"><?= h($memo['impress']) ?></textarea>
-    </p>
-    <p>
-      <label for="utsushi">書き写し</label><br>
-      <textarea id="utsushi" name="utsushi" rows="4" cols="50"><?= h($memo['utsushi']) ?></textarea>
-    </p>
-    <p>
-      <label for="utsushi_page">ページ</label>
+
+    <h2>書き写し</h2>
+    <p class="lead">心に残った文章を、本を見ながら、一字ずつ書き写します。</p>
+    <div class="field">
+      <label for="utsushi">書き写した文章</label>
+      <textarea id="utsushi" name="utsushi" rows="4"><?= h($memo['utsushi']) ?></textarea>
+    </div>
+    <div class="field">
+      <label for="utsushi_page">その文章のページ</label>
       <input type="text" id="utsushi_page" name="utsushi_page" maxlength="8" value="<?= h($memo['utsushi_page']) ?>">
-    </p>
-    <button type="submit">直す</button>
+    </div>
+    <button type="submit">直して、しまう</button>
   </form>
-  <footer class="foot"><a href="guide.php">使い方ガイド</a>　<a href="privacy.php">プライバシーポリシー</a>　<a href="contact.php">お問い合わせ</a></footer>
-  <script src="write.js?v=2"></script>
-  <script src="koto.js?v=4"></script>
+  <footer class="foot"><a href="guide.php">使い方ガイド</a> <a href="privacy.php">プライバシーポリシー</a> <a href="contact.php">お問い合わせ</a></footer>
+  <script src="write.js?v=4"></script>
+  <script src="koto.js?v=5"></script>
 </body>
 </html>

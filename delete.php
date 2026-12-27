@@ -32,5 +32,5 @@ if ($status === false) {
 delete_cover($cover);
 
 // ⑤ 読み返す画面へ移る
-header('Location: select.php');
+header('Location: select.php?msg=deleted');
 exit();

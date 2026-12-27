@@ -85,5 +85,5 @@ if ($cover !== $old_cover) {
 // ⑦ 読み返す画面へ移る
 // （画像をえらんだのに、しまえなかったときは、お知らせを付ける）
 $failed = ($_FILES['cover']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE && $new_cover === '';
-header('Location: select.php' . ($failed ? '?msg=cover' : ''));
+header('Location: select.php' . ($failed ? '?msg=cover' : '?msg=fixed'));
 exit();

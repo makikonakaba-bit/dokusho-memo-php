@@ -33,12 +33,12 @@
 }
 .koto.dragging .koto-head { cursor: grabbing; }
 .koto-title { flex: 1; font-weight: 600; letter-spacing: .1em; }
-.koto-field { margin-left: 4px; font-size: 13px; font-weight: 400; opacity: .85; }
+.koto-field { margin-left: 4px; font-size: 1rem; font-weight: 400; opacity: .85; }
 .koto-close {
 	background: transparent;
 	border: none;
 	padding: 0 6px;
-	font-size: 22px;
+	font-size: 1.375rem;
 	line-height: 1;
 	color: var(--accent-text);
 	cursor: pointer;
@@ -68,14 +68,14 @@
 }
 .koto-line { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
 .koto-right { justify-content: flex-end; }
-.koto-name { display: block; margin: 0 0 2px 2px; font-size: 11px; color: #4A5A72; }
+.koto-name { display: block; margin: 0 0 2px 2px; font-size: 1rem; color: #4A5A72; }
 .koto-bubbles { display: flex; align-items: flex-end; gap: 6px; }
-.koto-time { flex: none; font-size: 10px; color: #6B7A90; }
+.koto-time { flex: none; font-size: 1rem; color: #6B7A90; }
 .koto-say, .koto-me {
 	margin: 0;
 	max-width: var(--bubble, 340px);
 	padding: 10px 14px;
-	font-size: 15px;
+	font-size: 1.0625rem;
 	line-height: 1.7;
 	white-space: pre-wrap;
 	word-break: break-word;
@@ -83,14 +83,14 @@
 .koto-say { background: #FFFFFF; border-radius: 4px 16px 16px 16px; }   /* ことのは：白い吹き出し */
 .koto-me { background: #A6E38D; border-radius: 16px 4px 16px 16px; }     /* 自分：緑の吹き出し */
 .koto-wait { color: var(--soft); letter-spacing: .3em; }
-.koto-note { margin: 0 0 10px; font-size: 13px; color: #A0522D; text-align: center; }
+.koto-note { margin: 0 0 10px; font-size: 1rem; color: #A0522D; text-align: center; }
 /* 下：答える */
 .koto-answer { padding: 10px 12px 12px; border-top: 1px solid var(--line); background: #FFFFFF; }
 .koto-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; margin-top: 8px; }
 .koto-mic {                     /* 声で答えるのが中心なので、大きく、ぬりつぶす */
 	width: 100%;
 	padding: 10px 14px;
-	font-size: 16px;
+	font-size: 1.125rem;
 	font-weight: 600;
 	letter-spacing: .15em;
 	background: var(--accent);
@@ -108,7 +108,7 @@
 	box-sizing: border-box;
 	padding: 10px 14px;
 	font-family: inherit;
-	font-size: 15px;
+	font-size: 1.0625rem;
 	line-height: 1.5;
 	color: var(--ink);
 	background: #F2F4F8;
@@ -122,7 +122,7 @@
 	border-radius: 999px;
 	padding: 10px 18px;
 	font-family: inherit;
-	font-size: 15px;
+	font-size: 1.0625rem;
 	color: var(--accent-text);
 	cursor: pointer;
 }
@@ -143,16 +143,16 @@
 	.koto-say, .koto-me { max-width: 240px; }
 }
 
-.koto-title { font-size: 17px; }
-.koto-field { font-size: 15px; opacity: 1; }
-.koto-name { font-size: 13px; color: #33415A; }
-.koto-time { font-size: 12px; color: #4A586E; }
-.koto-say, .koto-me { font-size: 17px; }
-.koto-note { font-size: 15px; }
-#koto-answer { font-size: 17px; }
-.koto-mic { font-size: 18px; letter-spacing: .1em; padding: 10px 14px; }
-.koto-send, .koto-enter, .koto-start { font-size: 16px; font-weight: 700; }
-.koto-draft, .koto-goto, .koto-more { font-size: 15px; font-weight: 700; }
+.koto-title { font-size: 1.1875rem; }
+.koto-field { font-size: 1.0625rem; opacity: 1; }
+.koto-name { font-size: 1rem; color: #33415A; }
+.koto-time { font-size: 1rem; color: #4A586E; }
+.koto-say, .koto-me { font-size: 1.1875rem; }
+.koto-note { font-size: 1.0625rem; }
+#koto-answer { font-size: 1.1875rem; }
+.koto-mic { font-size: 1.25rem; letter-spacing: .1em; padding: 10px 14px; }
+.koto-send, .koto-enter, .koto-start { font-size: 1.125rem; font-weight: 700; }
+.koto-draft, .koto-goto, .koto-more { font-size: 1.0625rem; font-weight: 700; }
 /* 「大きく」：話の全体が見えるように、窓を画面いっぱい近くまで広げる */
 .koto-size {
 	background: transparent;
@@ -160,7 +160,7 @@
 	border-radius: 999px;
 	padding: 4px 12px;
 	font-family: inherit;
-	font-size: 15px;
+	font-size: 1.0625rem;
 	font-weight: 700;
 	color: var(--accent-text);
 	cursor: pointer;
@@ -200,7 +200,7 @@
 	gap: 10px;
 	padding: 8px 26px 8px 10px;
 	font-family: inherit;
-	font-size: 19px;
+	font-size: 1.25rem;
 	font-weight: 700;
 	letter-spacing: .08em;
 	color: var(--accent-text);
@@ -212,7 +212,7 @@
 .koto-open img { width: 40px; height: 40px; padding: 4px; box-sizing: border-box; border-radius: 50%; background: #F7EEDF; }
 .koto-open:hover { opacity: .9; }
 .koto-open.on { background: var(--marker); color: var(--ink); }   /* 話しているあいだ */
-.koto-start-text { flex: 1; min-width: 220px; margin: 0; font-size: 16px; line-height: 1.8; color: var(--ink); }
+.koto-start-text { flex: 1; min-width: 220px; margin: 0; font-size: 1.125rem; line-height: 1.8; color: var(--ink); }
 /* ひらいたメモ：表紙を小さく */
 .sheet-cover {
 	float: right;
@@ -252,28 +252,24 @@
 	.koto-sent, .koto-fresh { animation: none; opacity: 1; }
 }
 
-/* 「ことのはと話す」：はじめから黄色（蛍光ペン）で、大きく目立たせる */
+/* 「ことのはと話す」：黄色（蛍光ペン）の、平らで大きなボタン */
+.koto-start-box { gap: 1.5rem 2rem; margin: 0 0 4rem; padding: 0; background: none; border: none; }
+.koto-start-text { font-size: 1.0625rem; line-height: 1.8; word-break: auto-phrase; }
 .koto-open {
-	gap: 14px;
-	padding: 12px 36px 12px 12px;
-	font-size: 23px;
-	letter-spacing: .1em;
+	gap: 1rem;
+	min-height: 4.75rem;
+	padding: .625rem 2.25rem .625rem .75rem;
+	font-size: 1.375rem;
+	letter-spacing: .06em;
 	color: var(--ink);
 	background: var(--marker);
-	box-shadow: 0 2px 0 #E2C35A, 0 6px 16px -6px rgba(120, 95, 20, .45);
-	transition: transform .15s, box-shadow .15s, background .15s;
 }
-.koto-open img { width: 54px; height: 54px; padding: 6px; background: #FFFBEA; }
-.koto-open:hover { opacity: 1; background: #FFD96A; transform: translateY(-2px); box-shadow: 0 4px 0 #E2C35A, 0 10px 20px -8px rgba(120, 95, 20, .5); }
-.koto-open:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.koto-open.on {                  /* 話しているあいだ：押しこまれた形に */
-	background: #F6D364;
-	transform: translateY(1px);
-	box-shadow: inset 0 2px 4px rgba(120, 95, 20, .3);
-}
+.koto-open img { width: 3.5rem; height: 3.5rem; padding: 6px; background: #FFFBEA; }
+.koto-open:hover { opacity: 1; background: #FFD96A; }
+.koto-open.on { background: #F6D364; }   /* 話しているあいだ */
 @media (max-width: 700px) {
-	.koto-open { width: 100%; justify-content: center; font-size: 21px; padding: 10px 24px 10px 10px; }
-	.koto-open img { width: 46px; height: 46px; }
+	.koto-open { width: 100%; justify-content: center; }
+	.koto-start-box { margin-bottom: 3rem; }
 }
 /* ===== 話す前の、ひと呼吸（窓の中で。ことばはなし）===== */
 .koto.breathing .koto-gate,
@@ -314,24 +310,24 @@
 	background: #FFF6C9;
 	border-radius: 4px 16px 16px 16px;
 }
-.koto-memo-head { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--accent); }
+.koto-memo-head { margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: .1em; color: var(--accent); }
 .koto-memo-text {
 	margin: 6px 0;
-	font-size: 16px;
+	font-size: 1.125rem;
 	line-height: 1.8;
 	white-space: pre-wrap;
 }
-.koto-memo-tip { margin: 0; font-size: 12px; line-height: 1.6; color: var(--soft); }
-.koto-memo-head { font-size: 14px; }
-.koto-memo-text { font-size: 18px; }
-.koto-memo-tip { font-size: 14px; color: var(--ink); }
-.koto-other { margin: 10px 0 0; font-size: 14px; color: var(--ink); }
-.koto-goto-small { margin: 4px 6px 0 0; padding: 2px 12px; font-size: 14px; background: #FFFFFF; color: var(--accent); border: 1px solid var(--accent); }
+.koto-memo-tip { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--soft); }
+.koto-memo-head { font-size: 1rem; }
+.koto-memo-text { font-size: 1.25rem; }
+.koto-memo-tip { font-size: 1rem; color: var(--ink); }
+.koto-other { margin: 10px 0 0; font-size: 1rem; color: var(--ink); }
+.koto-goto-small { margin: 4px 6px 0 0; padding: 2px 12px; font-size: 1rem; background: #FFFFFF; color: var(--accent); border: 1px solid var(--accent); }
 .koto-copy {
 	margin: 8px 0 2px;
 	padding: 4px 14px;
 	font: inherit;
-	font-size: 14px;
+	font-size: 1rem;
 	font-weight: 700;
 	color: var(--accent);
 	background: #FFFFFF;
@@ -345,3 +341,26 @@
 .koto.needbook .koto-draft { display: none; }   /* 本を聞いているあいだは、出さない */
 .write textarea.koto-target { box-shadow: 0 0 0 4px rgba(255, 227, 138, .8); }
 @media (max-width: 820px) { .koto-memo { max-width: 260px; } }
+
+/* ===== 押すところの大きさ・字の濃さ（目の見えにくい方のために）===== */
+.koto { --bubble: 380px; width: 540px; border: 1px solid var(--accent); box-shadow: 0 8px 32px rgba(20, 30, 50, .25); }
+.koto-log { background: #E8ECF3; }
+.koto-me { background: #C9E8BA; }
+.koto-name, .koto-time { color: #333C50; }
+.koto-title { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }   /* 長い題名は「…」にする */
+.koto-size, .koto-close { flex: none; }
+.koto-size, .koto-draft, .koto-copy, .koto-more, .koto-goto { min-height: 44px; padding: 6px 18px; }
+.koto-close { min-height: 44px; padding: 6px 18px; border: 1px solid #FFFFFF; border-radius: 999px; font: inherit; font-size: 1.0625rem; font-weight: 700; }
+.koto-close:hover { background: rgba(255, 255, 255, .15); }
+.koto-send { min-height: 48px; }
+#koto-answer { min-height: 52px; padding: 9px 14px; border: 2px solid var(--edge); border-radius: 8px; background: #FFFFFF; }
+#koto-answer::placeholder { color: var(--soft); opacity: 1; }
+.koto-goto-small { margin: 8px 8px 0 0; padding: 6px 14px; }
+.koto-other { line-height: 1.6; }
+.koto-note { color: var(--danger); }
+.write textarea.koto-target { outline: 6px solid var(--marker); box-shadow: none; }
+@media (max-width: 820px) {
+	.koto { width: calc(100vw - 16px); height: min(680px, 82vh); }
+	.koto-say, .koto-me, .koto-memo { max-width: 270px; }
+}
+.koto p { word-break: normal; }   /* 窓は幅がせまいので、行いっぱいに書く */

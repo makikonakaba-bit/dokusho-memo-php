@@ -20,6 +20,10 @@ $fueki        = $_POST['fueki'];
 $impress      = $_POST['impress'];
 $utsushi      = $_POST['utsushi'];
 $utsushi_page = $_POST['utsushi_page'];
+// 題名が空なら、しまわずに、ここで終わる
+if (trim(mb_convert_kana($title, 's')) === '') {
+  exit('本のタイトルが、まだ書かれていません。ブラウザーの「戻る」を押して、タイトルを書いてください。');
+}
 $koto         = koto_pack_talk($_POST['koto'] ?? '');   // ことのはとの対話を、しまう形に整える
 $cover        = save_cover($_FILES['cover'] ?? null);   // 表紙の画像をしまって、名前を受け取る
 
@@ -62,5 +66,5 @@ if ($status === false) {
 // ⑦ 読み返す画面へ移る
 // （画像をえらんだのに、しまえなかったときは、お知らせを付ける）
 $failed = ($_FILES['cover']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE && $cover === '';
-header('Location: select.php' . ($failed ? '?msg=cover' : ''));
+header('Location: select.php' . ($failed ? '?msg=cover' : '?msg=saved'));
 exit();

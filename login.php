@@ -16,16 +16,16 @@ $msg = $_GET['msg'] ?? '';
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ことのは図書館・読書メモ（PHP版）｜ログイン</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
   <header class="head">
-    <h1>ことのは図書館</h1>
+    <p class="brand">ことのは図書館</p>
   </header>
-  <h2>ログイン</h2>
+  <h1>ログイン</h1>
 
   <?php if (isset($messages[$msg])): ?>
-    <p class="msg"><?= h($messages[$msg]) ?></p>
+    <p class="msg" role="status"><?= h($messages[$msg]) ?></p>
   <?php endif; ?>
 
   <form method="POST" action="login_act.php" class="write member">
@@ -39,7 +39,8 @@ $msg = $_GET['msg'] ?? '';
     </p>
     <button type="submit">ログイン</button>
   </form>
-  <p><a href="signup.php">はじめての方は、こちらで会員になる</a></p>
-  <footer class="foot"><a href="guide.php">使い方ガイド</a>　<a href="privacy.php">プライバシーポリシー</a>　<a href="contact.php">お問い合わせ</a></footer>
+  <p class="next">はじめての方は、先に会員になります。</p>
+  <p><a class="small" href="signup.php">会員になる</a></p>
+  <footer class="foot"><a href="guide.php">使い方ガイド</a> <a href="privacy.php">プライバシーポリシー</a> <a href="contact.php">お問い合わせ</a></footer>
 </body>
 </html>

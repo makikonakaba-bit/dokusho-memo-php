@@ -54,8 +54,7 @@ const kotoName = kotoMake('span', 'koto-title', 'ことのは');
 const kotoField = kotoMake('small', 'koto-field');
 kotoName.append(kotoField);
 const kotoSize = kotoMake('button', 'koto-size', '大きく');
-const kotoCloseButton = kotoMake('button', 'koto-close', '×');
-kotoCloseButton.setAttribute('aria-label', 'とじる');
+const kotoCloseButton = kotoMake('button', 'koto-close', 'とじる');
 kotoHead.append(kotoIcon(), kotoName, kotoSize, kotoCloseButton);
 
 const kotoLog = kotoMake('div', 'koto-log');
@@ -159,6 +158,12 @@ function kotoShow() {
   // 自分が1回でも答えたら、「ここまでをまとめる」を押せる
   kotoDraft.disabled = kotoBusy || !kotoTalk.some(function (t) { return t.who === 'me'; });
   kotoLog.scrollTop = kotoLog.scrollHeight;
+  // いちばん新しい言葉が窓より長いときは、そのはじめから読めるようにする
+  const last = kotoLog.lastElementChild;
+  if (last) {
+    const over = kotoLog.getBoundingClientRect().top + 12 - last.getBoundingClientRect().top;
+    if (over > 0) kotoLog.scrollTop -= over;
+  }
 }
 
 // お知らせ（エラーなど）。対話の記録には入れない
@@ -267,7 +272,7 @@ function kotoMemo(t) {
 function kotoGoto(key) {
   const box = document.getElementById(key);
   const i = [...lenses].findIndex(function (lens) { return lens.contains(box); });
-  if (i >= 0 && lenses[i].hidden) chips.children[i].click();   // とじている視点の欄は、開く
+  if (i >= 0 && lenses[i].hidden) lensButtons[i].click();   // とじている視点の欄は、開く
   const small = window.matchMedia('(max-width: 820px)').matches;
   if (small) {                                          // スマホでは、窓を下へよけて、欄を上に出す
     kotoMoveTo(8, window.innerHeight);
@@ -343,8 +348,8 @@ kotoCloseButton.addEventListener('click', kotoClose);
 
 // ===== 「送る」=====
 function kotoGrow() {                                   // 書いた長さに合わせて、欄を高くする
-  kotoAnswer.style.height = '44px';
-  kotoAnswer.style.height = Math.min(kotoAnswer.scrollHeight, 190) + 'px';
+  kotoAnswer.style.height = '52px';
+  kotoAnswer.style.height = Math.min(kotoAnswer.scrollHeight + 4, 190) + 'px';
   kotoAnswer.scrollTop = kotoAnswer.scrollHeight;
 }
 kotoAnswer.addEventListener('input', kotoGrow);
