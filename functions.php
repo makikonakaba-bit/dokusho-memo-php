@@ -32,7 +32,8 @@ function open_session() {
   session_name('DOKUSHO');
   session_save_path(__DIR__ . '/sessions');
   ini_set('session.gc_maxlifetime', 60 * 60 * 12);
-  session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
+  $secure = $_SERVER['HTTP_HOST'] !== 'localhost';   // さくらでは、https のときだけ番号札を送る
+  session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => $secure]);
   session_start();
 }
 

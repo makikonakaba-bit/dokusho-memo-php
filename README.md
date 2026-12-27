@@ -20,4 +20,4 @@
 4. `ai_key.sample.php` を `ai_key.php` という名前でコピーして、Claude の APIキーと合言葉を書く
 5. `secret/koto_role.sample.php` を `secret/koto_role.php` という名前でコピーして、ことのはへの頼み方を書く
 
-`config.php`・`ai_key.php`・`secret/koto_role.php` は、GitHub に上げません（`.gitignore` に入っています）。
+`config.php`・`config_sakura.php`・`ai_key.php`・`secret/koto_role.php` は、GitHub に上げません（`.gitignore` に入っています）。

@@ -6,3 +6,4 @@ ai_key.php
 secret/*
 !secret/.htaccess
 !secret/koto_role.sample.php
+config_sakura.php
