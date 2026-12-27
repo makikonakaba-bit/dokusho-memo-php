@@ -1,0 +1,8 @@
+config.php
+sessions/sess_*
+covers/*
+!covers/.htaccess
+ai_key.php
+secret/*
+!secret/.htaccess
+!secret/koto_role.sample.php

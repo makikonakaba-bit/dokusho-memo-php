@@ -1,0 +1,45 @@
+<?php
+// ログインの画面：「ログイン」を押すと、login_act.php に送る
+require_once 'functions.php';
+
+// お知らせの一覧（?msg=○○ でもどってくる）
+$messages = [
+  'ng'  => '名前かパスワードが、ちがっています。',
+  'out' => 'ログアウトしました。',
+];
+$msg = $_GET['msg'] ?? '';
+?>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ことのは図書館・読書メモ（PHP版）｜ログイン</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+  <header class="head">
+    <h1>ことのは図書館</h1>
+  </header>
+  <h2>ログイン</h2>
+
+  <?php if (isset($messages[$msg])): ?>
+    <p class="msg"><?= h($messages[$msg]) ?></p>
+  <?php endif; ?>
+
+  <form method="POST" action="login_act.php" class="write member">
+    <p>
+      <label for="name">名前</label>
+      <input type="text" id="name" name="name" maxlength="50" required autocomplete="username">
+    </p>
+    <p>
+      <label for="password">パスワード</label>
+      <input type="password" id="password" name="password" required autocomplete="current-password">
+    </p>
+    <button type="submit">ログイン</button>
+  </form>
+  <p><a href="signup.php">はじめての方は、こちらで会員になる</a></p>
+  <footer class="foot"><a href="guide.php">使い方ガイド</a>　<a href="privacy.php">プライバシーポリシー</a>　<a href="contact.php">お問い合わせ</a></footer>
+</body>
+</html>

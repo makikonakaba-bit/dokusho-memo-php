@@ -1,0 +1,6 @@
+# 画像だけを見られるようにする（ほかの種類のファイルは、開けない・動かない）
+Options -Indexes
+Require all denied
+<FilesMatch "^[0-9a-f]{32}\.(jpg|png|webp)$">
+  Require all granted
+</FilesMatch>
