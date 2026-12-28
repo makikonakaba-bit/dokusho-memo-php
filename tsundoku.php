@@ -11,7 +11,7 @@ $stmt = $pdo->prepare('SELECT * FROM dokusho_tsundoku WHERE user_id = :user_id O
 $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
 $status = $stmt->execute();
 if ($status === false) {
-  exit('SQLError:' . print_r($stmt->errorInfo(), true));
+  exit('ごめんなさい。うまくいきませんでした。少し待ってから、もう一度ためしてください。');
 }
 $books = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>

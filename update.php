@@ -22,6 +22,10 @@ $neta         = $_POST['neta'] ?? '';
 $impress      = $_POST['impress'];
 $utsushi      = $_POST['utsushi'];
 $utsushi_page = $_POST['utsushi_page'];
+// 題名が空なら、しまわずに、ここで終わる
+if (trim(mb_convert_kana($title, 's')) === '') {
+  exit('本のタイトルが、まだ書かれていません。ブラウザーの「戻る」を押して、タイトルを書いてください。');
+}
 $koto         = koto_pack_talk($_POST['koto'] ?? '');   // ことのはとの対話を、しまう形に整える
 
 // ③ DB につなぐ（db_conn() を使う）
@@ -76,7 +80,7 @@ $stmt->bindValue(':koto',         $koto,         PDO::PARAM_STR);
 // ⑥ 実行する（失敗したらエラーを出す）
 $status = $stmt->execute();
 if ($status === false) {
-  exit('SQLError:' . print_r($stmt->errorInfo(), true));
+  exit('ごめんなさい。うまくいきませんでした。少し待ってから、もう一度ためしてください。');
 }
 
 // 使わなくなった、前の画像を消す

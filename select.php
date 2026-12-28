@@ -21,7 +21,7 @@ $stmt->bindValue(':word', '%' . $word . '%', PDO::PARAM_STR);
 // ③ 実行する（失敗したらエラーを出す）
 $status = $stmt->execute();
 if ($status === false) {
-  exit('SQLError:' . print_r($stmt->errorInfo(), true));
+  exit('ごめんなさい。うまくいきませんでした。少し待ってから、もう一度ためしてください。');
 }
 
 // ④ 取り出したメモを、全部 $memos に入れる
@@ -62,7 +62,7 @@ $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
 $stmt->bindValue(':today', date('Y-m-d'), PDO::PARAM_STR);
 $status = $stmt->execute();
 if ($status === false) {
-  exit('SQLError:' . print_r($stmt->errorInfo(), true));
+  exit('ごめんなさい。うまくいきませんでした。少し待ってから、もう一度ためしてください。');
 }
 $remember = $stmt->fetch(PDO::FETCH_ASSOC);
 

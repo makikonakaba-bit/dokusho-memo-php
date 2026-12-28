@@ -46,3 +46,11 @@ function require_login() {
   }
   return $_SESSION['user_id'];
 }
+
+// ⑤ 思いがけない失敗のとき：やさしい文だけを画面に出し、くわしいことは記録に残す
+function show_sorry($e) {
+  error_log($e->getMessage());
+  http_response_code(500);
+  exit('ごめんなさい。うまくいきませんでした。少し待ってから、もう一度ためしてください。');
+}
+set_exception_handler('show_sorry');

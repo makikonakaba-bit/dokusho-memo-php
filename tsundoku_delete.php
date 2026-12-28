@@ -17,7 +17,7 @@ $stmt->bindValue(':id', $id, PDO::PARAM_INT);
 // ④ 実行する（失敗したらエラーを出す）
 $status = $stmt->execute();
 if ($status === false) {
-  exit('SQLError:' . print_r($stmt->errorInfo(), true));
+  exit('ごめんなさい。うまくいきませんでした。少し待ってから、もう一度ためしてください。');
 }
 
 // ⑤ 積読リストの画面へ移る

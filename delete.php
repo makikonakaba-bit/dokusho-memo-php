@@ -25,7 +25,7 @@ $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
 // ④ 実行する（失敗したらエラーを出す）
 $status = $stmt->execute();
 if ($status === false) {
-  exit('SQLError:' . print_r($stmt->errorInfo(), true));
+  exit('ごめんなさい。うまくいきませんでした。少し待ってから、もう一度ためしてください。');
 }
 
 // 表紙の画像も消す

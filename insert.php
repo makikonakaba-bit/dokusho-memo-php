@@ -62,7 +62,7 @@ $stmt->bindValue(':koto',         $koto,         PDO::PARAM_STR);
 // ⑥ 実行する（失敗したらエラーを出す）
 $status = $stmt->execute();
 if ($status === false) {
-  exit('SQLError:' . print_r($stmt->errorInfo(), true));
+  exit('ごめんなさい。うまくいきませんでした。少し待ってから、もう一度ためしてください。');
 }
 
 // ⑦ 読み返す画面へ移る
