@@ -9,10 +9,12 @@
   --paper: #FFFEFA;    /* 紙 */
   --ink: #1B2233;      /* 文字 */
   --soft: #444B5B;     /* ひかえめな文字 */
+  --hint: #6C7484;     /* 欄にはじめから出ている、うすい文字 */
   --line: #D5CDBC;     /* 区切りの線 */
   --edge: #6F7788;     /* 入力欄のわく */
   --accent: #27406B;   /* 青インク */
   --marker: #FFE38A;   /* 蛍光ペン */
+  --rec: #C62828;      /* 録音中 */
   --danger: #84291D;   /* 消す */
 }
 
@@ -99,12 +101,12 @@ h1 { margin: 0 0 2rem; font-size: 2.25rem; letter-spacing: .04em; }
 .write h2 { margin: 4.5rem 0 .25rem; padding-top: 2.5rem; border-top: 1px solid var(--line); font-size: 1.625rem; }
 .write .lead { margin: 0 0 2rem; }
 .field { margin: 0 0 2.25rem; }
-.field:has(.mic) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }   /* 名前の右はしに「声で書く」 */
+.field:has(.mic) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }   /* 名前の右はしに 🎙 */
 .field:has(.mic) > :is(.help, textarea, .note) { grid-column: 1 / -1; }
 .field:has(.mic) > .note { order: 1; }
 .write label, .write .name { font-weight: 700; }
 .write > p:not(.lead) { margin: 0 0 1.75rem; }
-::placeholder { color: var(--soft); opacity: 1; }
+::placeholder { color: var(--hint); opacity: 1; }
 .write label small { margin-left: .5rem; color: var(--soft); font-size: 1.0625rem; font-weight: 500; }
 .help { margin: 0; color: var(--soft); font-size: 1.125rem; line-height: 1.7; }
 .write input:is([type="email"], [type="text"], [type="date"], [type="password"]), .write textarea, .line-form input {
@@ -143,8 +145,10 @@ h1 { margin: 0 0 2rem; font-size: 2.25rem; letter-spacing: .04em; }
 .now-cover[hidden], .write [hidden] { display: none !important; }
 
 /* 声で書く */
-.write .mic { min-height: 2.75rem; padding: .25rem 1.25rem; font-size: 1.0625rem; }
-.write .mic.on { background: var(--marker); border-color: var(--ink); color: var(--ink); }
+.write .mic, .koto-mic { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 3.25rem; height: 3.25rem; min-height: 0; padding: 0; border: 2px solid var(--accent); border-radius: 50%; background: var(--paper); font-size: 1.625rem; line-height: 1; cursor: pointer; }
+.write .mic.on, .koto-mic.on { border-color: var(--rec); }
+.mic.on::before, .koto-mic.on::before { content: ""; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--rec); }   /* 録音中の、赤い丸 */
+.write > .mic-tip { margin: 0 0 1.5rem; color: var(--soft); font-size: 1.125rem; }
 .note:not(:empty) { display: block; margin-top: .5rem; color: var(--danger); font-size: 1.125rem; }
 
 /* ５つの視点：1行を押すと、その下に書く欄がひらく */

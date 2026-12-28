@@ -34,8 +34,8 @@ if ($memo === false) {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ことのは図書館・読書メモ（PHP版）｜直す</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Antique+Soft&display=swap">
-  <link rel="stylesheet" href="style.css?v=15">
-  <link rel="stylesheet" href="koto.css?v=3">
+  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="koto.css?v=4">
 </head>
 <body>
   <header class="head">
@@ -125,7 +125,7 @@ if ($memo === false) {
     <button type="submit">直して、しまう</button>
   </form>
   <footer class="foot"><a href="guide.php">使い方ガイド</a> <a href="privacy.php">プライバシーポリシー</a> <a href="contact.php">お問い合わせ</a></footer>
-  <script src="write.js?v=5"></script>
-  <script src="koto.js?v=5"></script>
+  <script src="write.js?v=6"></script>
+  <script src="koto.js?v=6"></script>
 </body>
 </html>

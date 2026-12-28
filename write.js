@@ -49,64 +49,122 @@ const lensesEnd = document.createElement('div');        // いちばん下の線
 lensesEnd.className = 'lenses-end';
 lenses[lenses.length - 1].after(lensesEnd);
 
-// ===== ② 声で書く：話した言葉が、その欄に入る =====
+// ===== ② 声で書く：話した言葉が、その欄に入る（koto.js からも使う）=====
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;   // Chrome に入っている道具
 let stopNow = null;                                     // 聞いているときは、止めるための関数が入る
+
+// 🎙 と、録音中のしるし（赤い丸）を切りかえる
+function micLook(mic, on, name) {
+  mic.classList.toggle('on', on);
+  mic.textContent = on ? '' : '🎙️';                     // 赤い丸は、CSS で出す
+  mic.setAttribute('aria-label', on ? '止める' : name);  // 読み上げでは、言葉で伝える
+  mic.title = on ? '止める' : name;
+}
+
+// 「止める」を押すまで、ずっと聞きつづける
+// box：言葉を入れる欄　onText：言葉が入ったとき　onFail：つづけられないとき
+function listenLong(box, onText, onFail) {
+  let on = true;                                        // 止めるまで true
+  let rec = null;                                       // いま聞いている道具
+  let before = '';                                      // 聞く前に書いてあった文字
+  let used = 0;                                         // もう欄に入れおわった言葉の数
+  let count = 0;                                        // 届いた言葉の数
+  let misses = 0;                                       // すぐに切れた回数
+
+  // いま欄にある文字は決まりにして、このあとの言葉だけを足していく
+  function keep() {
+    before = box.value;
+    used = count;
+  }
+  function typed() { keep(); }                          // 手で直したら、その直しを残す
+  box.addEventListener('input', typed);
+
+  function stop() {
+    on = false;
+    box.removeEventListener('input', typed);
+    if (rec) rec.abort();
+  }
+  function fail(message) {
+    if (!on) return;
+    stop();
+    onFail(message);
+  }
+  function start() {
+    if (!on) return;
+    const now = new Speech();
+    const began = Date.now();
+    rec = now;
+    count = 0;
+    keep();
+    now.lang = 'ja-JP';
+    now.continuous = true;
+    now.interimResults = true;                          // 話しているとちゅうの言葉も出す
+    now.onresult = function (e) {
+      if (!on || rec !== now) return;                   // 止めたあとに届いた言葉は、入れない
+      misses = 0;
+      count = e.results.length;
+      let text = '';
+      for (let i = used; i < count; i++) text += e.results[i][0].transcript;
+      if (text === '') return;
+      const all = before + text.replaceAll(' ', '');
+      box.value = box.maxLength > 0 ? all.slice(0, box.maxLength) : all;   // 決めた文字数をこえないようにする
+      onText();
+    };
+    now.onerror = function (e) {
+      if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(e.error)) {
+        fail('マイクが使えませんでした。ブラウザの許可を確かめてください。');
+      }                                                 // ほかの小さなエラーでは止めない（onend で聞きなおす）
+    };
+    now.onend = function () {                           // しばらく黙ると切れるので、すぐに聞きなおす
+      if (!on || rec !== now) return;
+      misses = Date.now() - began < 1500 ? misses + 1 : 0;
+      if (misses >= 6) {
+        fail('声の聞き取りが、つづけられませんでした。少し待って、もう一度押してください。');
+        return;
+      }
+      setTimeout(start, misses * 300);
+    };
+    try { now.start(); } catch (e) { fail('マイクが使えませんでした。もう一度押してください。'); }
+  }
+  setTimeout(start, 0);
+  return { stop: stop, keep: keep };
+}
 
 function addMic(box) {
   const mic = document.createElement('button');
   mic.type = 'button';
   mic.className = 'mic';
-  mic.textContent = '声で書く';
+  micLook(mic, false, '声で書く');
   const note = document.createElement('span');          // うまくいかないときの、お知らせ
   note.className = 'note';
   note.setAttribute('role', 'status');
   form.querySelector('label[for="' + box.id + '"]').after(mic, note);
 
-  let rec = null;                                       // いま聞いている道具（聞いていなければ null）
-  function stop() {
-    const old = rec;
-    rec = null;
+  let ear = null;                                       // 聞いているあいだだけ、中身がある
+  function off() {
+    if (ear) ear.stop();
+    ear = null;
     stopNow = null;
-    mic.textContent = '声で書く';
-    mic.classList.remove('on');
-    if (old) old.abort();
-  }
-  function listen() {
-    const before = box.value;                           // 聞く前に書いてあった文字
-    const now = new Speech();
-    rec = now;
-    now.lang = 'ja-JP';
-    now.continuous = true;
-    now.interimResults = true;                          // 話しているとちゅうの言葉も出す
-    now.onresult = function (e) {
-      if (rec !== now) return;                          // 止めたあとに届いた言葉は、入れない
-      let text = '';
-      for (const result of e.results) text += result[0].transcript;
-      box.value = before + text.replaceAll(' ', '');
-    };
-    now.onerror = function (e) {
-      if (rec !== now || e.error === 'no-speech') return;
-      note.textContent = 'マイクが使えませんでした。ブラウザの許可を確かめてください。';
-      stop();
-    };
-    now.onend = function () {                           // しばらく黙ると止まるので、「止める」まで聞きなおす
-      if (rec === now) listen();
-    };
-    now.start();
+    micLook(mic, false, '声で書く');
   }
   mic.addEventListener('click', function () {
-    if (rec) { stop(); return; }
+    if (ear) { off(); return; }
     if (stopNow) stopNow();                             // ほかの欄で聞いていたら、先に止める
     note.textContent = '';
-    mic.textContent = '止める';
-    mic.classList.add('on');
-    stopNow = stop;
-    listen();
+    micLook(mic, true, '声で書く');
+    stopNow = off;
+    ear = listenLong(box, function () {}, function (message) {
+      off();
+      note.textContent = message;
+    });
   });
 }
 if (Speech) {                                           // 使えないブラウザでは、ボタンを出さない
   form.querySelectorAll('textarea:not(#utsushi)').forEach(addMic);
+  const tip = document.createElement('p');              // 使い方のひとこと（はじめの1か所だけ）
+  tip.className = 'mic-tip';
+  tip.textContent = '🎙️ を押すと、声で書けます。赤い丸を押すまで、聞きつづけます。';
+  document.getElementById('impress').closest('.field').before(tip);
 }
 
 // ===== ③ 書き写し：貼りつけはしない。自分の手で打ち込む =====

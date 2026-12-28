@@ -61,7 +61,8 @@ const kotoLog = kotoMake('div', 'koto-log');
 kotoLog.setAttribute('aria-live', 'polite');
 
 const kotoAnswerBox = kotoMake('div', 'koto-answer');
-const kotoMic = kotoMake('button', 'koto-mic', '声で答える');
+const kotoMic = kotoMake('button', 'koto-mic');
+micLook(kotoMic, false, '声で答える');
 const kotoRow = kotoMake('div', 'koto-row');
 const kotoAnswer = kotoMake('textarea');
 kotoAnswer.id = 'koto-answer';
@@ -70,7 +71,7 @@ kotoAnswer.maxLength = 2000;
 kotoAnswer.setAttribute('aria-label', 'ことのはへの答え');
 const kotoSend = kotoMake('button', 'koto-send', '送る');
 kotoRow.append(kotoAnswer, kotoSend);
-if (Speech) kotoAnswerBox.append(kotoMic);              // 声が使えないブラウザでは、ボタンを出さない
+if (Speech) kotoRow.prepend(kotoMic);              // 声が使えないブラウザでは、ボタンを出さない
 const kotoDraft = kotoMake('button', 'koto-draft', 'ここまでをまとめる');
 kotoDraft.disabled = true;                              // まだ何も答えていないうちは、押せない
 kotoAnswerBox.append(kotoRow, kotoDraft);
@@ -103,7 +104,7 @@ function kotoShow() {
   if (kotoPanel.classList.contains('needbook')) {
     kotoLine('koto', kotoMake('p', 'koto-say',
       'ことのはです。どの本について、お話ししましょうか。本のタイトルを、' +
-      (Speech ? '「声で答える」を押して話すか、' : '') + '書いて「送る」を押してください。'));
+      (Speech ? '🎙️ を押して話すか、' : '') + '書いて「送る」を押してください。'));
     kotoBook.forEach(function (b, i) {
       if (b.who === 'me') { kotoLine('me', kotoMake('p', 'koto-me', b.text)); return; }
       const say = kotoMake('div', 'koto-say koto-confirm');
@@ -218,7 +219,6 @@ function kotoFieldName(key) {                           // 欄の名前（「比
 
 kotoDraft.addEventListener('click', async function () {
   if (kotoBusy) return;
-  kotoMicStop();
   kotoBusy = true;
   kotoShow();
   const res = await kotoAsk('draft');
@@ -290,7 +290,7 @@ function kotoBegin() {
   const title = kotoTitle.value.trim();
   kotoPanel.classList.toggle('needbook', title === '');
   kotoField.textContent = title === '' ? '' : '・『' + title + '』';
-  kotoAnswer.placeholder = title === '' ? '本のタイトル' : (Speech ? '声で答えるか、ここに書く' : 'ここに書く');
+  kotoAnswer.placeholder = title === '' ? '本のタイトル' : 'ここに書く';
   if (title !== '') kotoBook = [];
   kotoShow();
   if (title !== '' && kotoTalk.length === 0) {
@@ -356,10 +356,10 @@ kotoAnswer.addEventListener('input', kotoGrow);
 
 kotoSend.addEventListener('click', function () {
   if (kotoBusy) return;
-  kotoMicStop();
   const text = kotoAnswer.value.trim();
   if (text === '') { kotoNote('答えを書いてから、「送る」を押してください。'); return; }
   kotoAnswer.value = '';
+  if (kotoEar) kotoEar.keep();                          // 送ったあとも、聞きつづける（送った言葉は、もう入れない）
   kotoGrow();
   if (kotoPanel.classList.contains('needbook')) {       // 本のタイトルの答え：この本でよいか、たしかめる
     const guess = text.replace(/[『』「」。、\n]/g, '').trim().slice(0, 200);
@@ -380,46 +380,24 @@ kotoAnswer.addEventListener('keydown', function (e) {
   kotoSend.click();
 });
 
-// ===== 声で答える（write.js の「声で書く」と同じしくみ）=====
-let kotoRec = null;
+// ===== 声で答える（write.js の listenLong を使う）=====
+let kotoEar = null;                                     // 聞いているあいだだけ、中身がある
 function kotoMicStop() {
-  const old = kotoRec;
-  if (!old) return;
-  kotoRec = null;
+  if (!kotoEar) return;
+  kotoEar.stop();
+  kotoEar = null;
   stopNow = null;
-  kotoMic.textContent = '声で答える';
-  kotoMic.classList.remove('on');
-  old.abort();
-}
-function kotoListen() {
-  const before = kotoAnswer.value;
-  const now = new Speech();
-  kotoRec = now;
-  now.lang = 'ja-JP';
-  now.continuous = true;
-  now.interimResults = true;
-  now.onresult = function (e) {
-    if (kotoRec !== now) return;
-    let text = '';
-    for (const result of e.results) text += result[0].transcript;
-    kotoAnswer.value = before + text.replaceAll(' ', '');
-    kotoGrow();
-  };
-  now.onerror = function (e) {
-    if (kotoRec !== now || e.error === 'no-speech') return;
-    kotoNote('マイクが使えませんでした。ブラウザの許可を確かめてください。');
-    kotoMicStop();
-  };
-  now.onend = function () { if (kotoRec === now) kotoListen(); };
-  now.start();
+  micLook(kotoMic, false, '声で答える');
 }
 kotoMic.addEventListener('click', function () {
-  if (kotoRec) { kotoMicStop(); return; }
+  if (kotoEar) { kotoMicStop(); return; }
   if (stopNow) stopNow();
-  kotoMic.textContent = '止める';
-  kotoMic.classList.add('on');
+  micLook(kotoMic, true, '声で答える');
   stopNow = kotoMicStop;
-  kotoListen();
+  kotoEar = listenLong(kotoAnswer, kotoGrow, function (message) {
+    kotoMicStop();
+    kotoNote(message);
+  });
 });
 
 // ===== 窓を、上の帯をつかんで動かす・大きくする =====

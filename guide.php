@@ -9,7 +9,7 @@ require_once 'functions.php';
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ことのは図書館・読書メモ（PHP版）｜使い方ガイド</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Antique+Soft&display=swap">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
   <header class="head">
@@ -32,7 +32,7 @@ require_once 'functions.php';
       <li>ハイライトは、本だなの表紙に帯として出ます。</li>
       <li>「話の種」は、この本のことをだれかに話すなら何と言うかを、ひとことで書く欄です。</li>
       <li>書き写しは、本を見ながら自分の手で打ち込む欄です。貼りつけはできません。</li>
-      <li>「声で書く」を押して話すと、文字になって入ります。ボタンが出ないブラウザでは使えません。</li>
+      <li>🎙️ を押して話すと、文字になって入ります。聞いているあいだは、赤い丸に変わります。赤い丸を押すと止まります。ボタンが出ないブラウザでは使えません。</li>
     </ul>
 
     <h2>ことのはと話す</h2>

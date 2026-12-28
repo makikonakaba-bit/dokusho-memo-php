@@ -87,17 +87,6 @@
 /* 下：答える */
 .koto-answer { padding: 10px 12px 12px; border-top: 1px solid var(--line); background: #FFFFFF; }
 .koto-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; margin-top: 8px; }
-.koto-mic {                     /* 声で答えるのが中心なので、大きく、ぬりつぶす */
-	width: 100%;
-	padding: 10px 14px;
-	font-size: 1.125rem;
-	font-weight: 600;
-	letter-spacing: .15em;
-	background: var(--accent);
-	color: var(--accent-text);
-}
-.koto-mic.on { background: var(--marker); border-color: var(--marker); color: var(--ink); animation: koto-listen 1.2s ease-in-out infinite; }   /* 聞いているあいだ、黄色く光る */
-@keyframes koto-listen { 50% { box-shadow: 0 0 0 6px rgba(255, 227, 138, .55); } }
 #koto-answer {
 	flex: 1;
 	min-width: 0;
@@ -137,7 +126,6 @@
 	cursor: pointer;
 }
 .koto-goto { background: var(--accent); color: var(--accent-text); }
-.koto-mic { border: none; border-radius: 999px; font-family: inherit; cursor: pointer; }
 @media (max-width: 820px) {
 	.koto { right: 8px; bottom: 8px; width: calc(100vw - 16px); height: min(600px, 72vh); }
 	.koto-say, .koto-me { max-width: 240px; }
@@ -150,7 +138,6 @@
 .koto-say, .koto-me { font-size: 1.1875rem; }
 .koto-note { font-size: 1.0625rem; }
 #koto-answer { font-size: 1.1875rem; }
-.koto-mic { font-size: 1.25rem; letter-spacing: .1em; padding: 10px 14px; }
 .koto-send, .koto-enter, .koto-start { font-size: 1.125rem; font-weight: 700; }
 .koto-draft, .koto-goto, .koto-more { font-size: 1.0625rem; font-weight: 700; }
 /* 「大きく」：話の全体が見えるように、窓を画面いっぱい近くまで広げる */
@@ -354,7 +341,7 @@
 .koto-close:hover { background: rgba(255, 255, 255, .15); }
 .koto-send { min-height: 48px; }
 #koto-answer { min-height: 52px; padding: 9px 14px; border: 2px solid var(--edge); border-radius: 8px; background: #FFFFFF; }
-#koto-answer::placeholder { color: var(--soft); opacity: 1; }
+#koto-answer::placeholder { color: var(--hint); opacity: 1; }
 .koto-goto-small { margin: 8px 8px 0 0; padding: 6px 14px; }
 .koto-other { line-height: 1.6; }
 .koto-note { color: var(--danger); }
