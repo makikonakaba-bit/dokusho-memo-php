@@ -20,6 +20,7 @@ CREATE TABLE dokusho_memos (
   discover TEXT NOT NULL,
   trend TEXT NOT NULL,
   fueki TEXT NOT NULL,
+  neta VARCHAR(500) NOT NULL DEFAULT '',
   impress TEXT NOT NULL,
   utsushi TEXT NOT NULL,
   utsushi_page VARCHAR(8) NOT NULL,

@@ -12,7 +12,7 @@ $word = $_GET['word'] ?? '';
 $stmt = $pdo->prepare(
   "SELECT * FROM dokusho_memos
    WHERE user_id = :user_id
-     AND CONCAT_WS(' ', title, author, compare, abstract, discover, trend, fueki, impress, utsushi) LIKE :word
+     AND CONCAT_WS(' ', title, author, compare, abstract, discover, trend, fueki, neta, impress, utsushi) LIKE :word
    ORDER BY read_date DESC, id DESC"
 );
 $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
@@ -34,6 +34,7 @@ $fields = [
   'discover'     => '発見',
   'trend'        => '流行',
   'fueki'        => '不易',
+  'neta'         => '話の種🌱',
   'impress'      => 'ハイライト',
   'utsushi'      => '書き写し',
   'utsushi_page' => 'ページ',
@@ -95,8 +96,8 @@ if ($remember !== false) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ことのは図書館・読書メモ（PHP版）｜読み返す</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Antique+Soft&display=swap">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
   <header class="head">

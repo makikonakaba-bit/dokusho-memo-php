@@ -87,3 +87,7 @@ CREATE TABLE dokusho_contacts (
   message TEXT NOT NULL,
   created_at DATETIME NOT NULL
 ) DEFAULT CHARSET=utf8mb4;
+
+-- メモに、「人に話すなら」をしまう列を足す
+-- パソコンでは、ここから下だけを実行します
+ALTER TABLE dokusho_memos ADD neta VARCHAR(500) NOT NULL DEFAULT '' AFTER fueki;

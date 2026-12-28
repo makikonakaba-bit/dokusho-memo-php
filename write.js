@@ -15,12 +15,15 @@ lenses.forEach(function (lens) {
   button.className = 'lens-open';
   const name = document.createElement('b');             // 「比較」など
   name.textContent = lens.querySelector('label').textContent;
+  const how = document.createElement('span');           // 何をするか（「ほかの作品と比べる」など）
+  how.className = 'how';
+  how.textContent = lens.querySelector('.what').textContent;
   const ask = document.createElement('span');           // 問いかけ
   ask.className = 'q';
   ask.textContent = lens.querySelector('.help').textContent;
   const what = document.createElement('span');          // 押すとどうなるか
   what.className = 'do';
-  button.append(name, ask, what);
+  button.append(name, how, what, ask);
   lens.before(button);
 
   // ひらく・とじる

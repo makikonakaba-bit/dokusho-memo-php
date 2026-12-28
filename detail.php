@@ -33,8 +33,8 @@ if ($memo === false) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ことのは図書館・読書メモ（PHP版）｜直す</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Antique+Soft&display=swap">
+  <link rel="stylesheet" href="style.css?v=15">
   <link rel="stylesheet" href="koto.css?v=3">
 </head>
 <body>
@@ -93,14 +93,24 @@ if ($memo === false) {
     </div>
 
     <h2>5つの視点</h2>
-    <p class="lead">問いに答えるように書くと、気づきが見えてきます。</p>
+    <p class="lead">読んだ本は、料理の素材です。ひとつ選んで、自分の味をつけてみましょう。</p>
     <?php foreach (LENSES as $key => $lens): ?>
+      <?php if ($key === 'compare'): ?><h3 class="lens-group">まずは、ここから</h3><?php endif; ?>
+      <?php if ($key === 'trend'): ?><h3 class="lens-group">なれてきたら</h3><?php endif; ?>
       <div class="lens">
         <label for="<?= $key ?>"><?= $lens[0] ?></label>
+        <p class="what"><?= $lens[2] ?></p>
         <p class="help"><?= $lens[1] ?></p>
         <textarea id="<?= $key ?>" name="<?= $key ?>" rows="4"><?= h($memo[$key]) ?></textarea>
       </div>
     <?php endforeach; ?>
+
+    <h2>話の種<span aria-hidden="true">🌱</span></h2>
+    <p class="lead">この本のことを、だれかに話すとしたら？ ひとことで書いてみましょう。</p>
+    <div class="field">
+      <label for="neta">人に話すなら</label>
+      <textarea id="neta" name="neta" rows="4" maxlength="400"><?= h($memo['neta']) ?></textarea>
+    </div>
 
     <h2>書き写し</h2>
     <p class="lead">心に残った文章を、本を見ながら、一字ずつ書き写します。</p>
@@ -115,7 +125,7 @@ if ($memo === false) {
     <button type="submit">直して、しまう</button>
   </form>
   <footer class="foot"><a href="guide.php">使い方ガイド</a> <a href="privacy.php">プライバシーポリシー</a> <a href="contact.php">お問い合わせ</a></footer>
-  <script src="write.js?v=4"></script>
+  <script src="write.js?v=5"></script>
   <script src="koto.js?v=5"></script>
 </body>
 </html>

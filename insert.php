@@ -17,6 +17,7 @@ $abstract     = $_POST['abstract'];
 $discover     = $_POST['discover'];
 $trend        = $_POST['trend'];
 $fueki        = $_POST['fueki'];
+$neta         = $_POST['neta'] ?? '';
 $impress      = $_POST['impress'];
 $utsushi      = $_POST['utsushi'];
 $utsushi_page = $_POST['utsushi_page'];
@@ -34,10 +35,10 @@ $pdo = db_conn();
 $stmt = $pdo->prepare(
   'INSERT INTO dokusho_memos
     (user_id, read_date, title, author, kind, cover, compare, abstract, discover, trend, fueki,
-     impress, utsushi, utsushi_page, koto, created_at, updated_at)
+     neta, impress, utsushi, utsushi_page, koto, created_at, updated_at)
    VALUES
     (:user_id, :read_date, :title, :author, :kind, :cover, :compare, :abstract, :discover, :trend, :fueki,
-     :impress, :utsushi, :utsushi_page, :koto, now(), now())'
+     :neta, :impress, :utsushi, :utsushi_page, :koto, now(), now())'
 );
 
 // ⑤ :title などの場所に、受け取った内容を入れる（bindValue）
@@ -52,6 +53,7 @@ $stmt->bindValue(':abstract',     $abstract,     PDO::PARAM_STR);
 $stmt->bindValue(':discover',     $discover,     PDO::PARAM_STR);
 $stmt->bindValue(':trend',        $trend,        PDO::PARAM_STR);
 $stmt->bindValue(':fueki',        $fueki,        PDO::PARAM_STR);
+$stmt->bindValue(':neta',         $neta,         PDO::PARAM_STR);
 $stmt->bindValue(':impress',      $impress,      PDO::PARAM_STR);
 $stmt->bindValue(':utsushi',      $utsushi,      PDO::PARAM_STR);
 $stmt->bindValue(':utsushi_page', $utsushi_page, PDO::PARAM_STR);

@@ -8,8 +8,8 @@ require_once 'functions.php';
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ことのは図書館・読書メモ（PHP版）｜使い方ガイド</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Antique+Soft&display=swap">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
   <header class="head">
@@ -30,6 +30,7 @@ require_once 'functions.php';
       <li>表紙の画像は、なくても大丈夫です。えらんだ画像は、小さく縮めてからしまいます。</li>
       <li>５つの視点は、行を押すと、その下に書く欄がひらきます。三宅香帆『「話が面白い人」は何をどう読んでいるのか』の視点です。</li>
       <li>ハイライトは、本だなの表紙に帯として出ます。</li>
+      <li>「話の種」は、この本のことをだれかに話すなら何と言うかを、ひとことで書く欄です。</li>
       <li>書き写しは、本を見ながら自分の手で打ち込む欄です。貼りつけはできません。</li>
       <li>「声で書く」を押して話すと、文字になって入ります。ボタンが出ないブラウザでは使えません。</li>
     </ul>

@@ -165,11 +165,15 @@ h1 { margin: 0 0 2rem; font-size: 2.25rem; letter-spacing: .04em; }
 }
 .write .lens-open:hover { background: transparent; }
 .lens-open span { font-size: 1.125rem; font-weight: 500; line-height: 1.7; }
+.write .lens-open .how { font-size: 1.25rem; font-weight: 700; }
+.lens-open .q { grid-column: 2 / -1; color: var(--soft); }
+.lens-group { margin: 2.5rem 0 1rem; font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.lens .what { margin: 0; }
 .lens-open .do { min-width: 3.5rem; color: var(--accent); font-weight: 700; text-align: right; text-decoration: underline; text-underline-offset: .3em; }
 .lens-open:hover .do { text-decoration-thickness: 2px; }
 .lens { display: grid; margin: 0 0 2rem; }
 .lens .mic { justify-self: end; }
-.lenses-ready .lens .help { display: none; }           /* 問いかけは、上の行に出ている */
+.lenses-ready .lens :is(.what, .help) { display: none; }   /* 説明と問いかけは、上の行に出ている */
 .lenses-ready .lens label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .lenses-end { margin-bottom: 4rem; border-top: 1px solid var(--line); }
 .write .lenses-end + h2 { margin-top: 0; padding-top: 0; border-top: none; }
@@ -291,6 +295,13 @@ summary { min-height: 3rem; padding: .375rem 0; color: var(--accent); font-weigh
 .doc ul { padding-left: 1.25em; }
 .doc li { margin: 0 0 .75rem; }
 
+/* ===== 本の字：読むところだけ、古い本のような明朝にする（押すところ・書くところは、もとの字のまま）===== */
+.brand, .today, h1, h2, .remember .book, .books b,
+.cover-title, .cover-author, .obi-text, .sheet > p:not(.sub) {
+  font-family: "Zen Antique Soft", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-weight: 400;                  /* この字は太さが1つだけ。はじめから太めにできている */
+}
+
 /* ===== スマホ ===== */
 @media (max-width: 600px) {
   body { padding: 1.25rem 1.25rem 3rem; font-size: 1.1875rem; }
@@ -302,7 +313,8 @@ summary { min-height: 3rem; padding: .375rem 0; color: var(--accent); font-weigh
   .today { margin-bottom: 2.5rem; font-size: 1.1875rem; line-height: 2; }
   .write h2 { margin-top: 3rem; padding-top: 2rem; font-size: 1.5rem; }
   .write .lens-open { grid-template-columns: minmax(0, 1fr) auto; }
-  .write .lens-open .q { grid-row: 2; grid-column: 1 / -1; }
+  .write .lens-open .how { grid-row: 2; grid-column: 1 / -1; font-size: 1.1875rem; }
+  .write .lens-open .q { grid-row: 3; grid-column: 1 / -1; }
   .shelf { --book: 22rem; --top: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem .75rem; margin-inline: -.75rem; padding-inline: .75rem; border-width: .5rem; }
   .cover { padding: 1rem .875rem 0; }
   .cover-title { font-size: 1.1875rem; }
