@@ -53,7 +53,10 @@ h1 { margin: 0 0 2rem; font-size: 2.25rem; letter-spacing: .04em; }
   gap: 1rem 1.5rem;
   margin-bottom: 4rem;
 }
-.brand { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: .14em; }
+.brand { display: flex; align-items: center; gap: .75rem; margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: .14em; }
+.brand img { flex: none; width: 2.75rem; height: 2.75rem; }
+.brand.big { gap: 1.25rem; font-size: 2rem; }          /* はじめの画面（ログイン・会員登録）だけ大きく */
+.brand.big img { width: 5.5rem; height: 5.5rem; }
 .who { margin: 0; color: var(--soft); font-size: 1.0625rem; }
 .who a, .foot a { display: inline-block; padding: .5rem 0; }
 .who a { margin-left: 1rem; }
@@ -312,7 +315,10 @@ summary { min-height: 3rem; padding: .375rem 0; color: var(--accent); font-weigh
   h1 { margin-bottom: 1.5rem; font-size: 1.75rem; }
   .lead { margin: -.75rem 0 2rem; }
   .head { gap: .5rem 1rem; margin-bottom: 2.5rem; }
-  .brand { font-size: 1.25rem; letter-spacing: .08em; }
+  .brand { gap: .5rem; font-size: 1.25rem; letter-spacing: .08em; }
+  .brand img { width: 2.5rem; height: 2.5rem; }
+  .brand.big { gap: .875rem; font-size: 1.5rem; }
+  .brand.big img { width: 4.5rem; height: 4.5rem; }
   .tabs { gap: 0; justify-content: space-between; }
   .today { margin-bottom: 2.5rem; font-size: 1.1875rem; line-height: 2; }
   .write h2 { margin-top: 3rem; padding-top: 2rem; font-size: 1.5rem; }

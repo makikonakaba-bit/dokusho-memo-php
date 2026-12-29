@@ -16,11 +16,12 @@ $msg = $_GET['msg'] ?? '';
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ことのは図書館・読書メモ（PHP版）｜ログイン</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Antique+Soft&display=swap">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
   <header class="head">
-    <p class="brand">ことのは図書館</p>
+    <p class="brand big"><img src="img/logo.svg" alt="">ことのは図書館</p>
   </header>
   <h1>ログイン</h1>
 
