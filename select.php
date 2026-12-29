@@ -49,22 +49,41 @@ foreach ($memos as $memo) {
 
 // お知らせの一覧（insert.php・update.php・delete.php から、?msg=○○ でもどってくる）
 $messages = [
-  'saved'   => 'メモを書きとめました。',
-  'fixed'   => 'メモを直しました。',
+  'saved'   => 'メモを保存しました。',
+  'fixed'   => 'メモを修正しました。',
   'deleted' => 'メモを消しました。',
-  'cover'   => 'メモは書きとめました。画像は、しまえませんでした。JPEG・PNG・WebP の画像でためしてください。',
+  'cover'   => 'メモは保存しました。画像は、保存できませんでした。JPEG・PNG・WebP の画像でためしてください。',
 ];
 $msg = $_GET['msg'] ?? '';
 
-// 前に読んだ一冊を、くじ引きで選んで $remember に入れる
-$stmt = $pdo->prepare('SELECT * FROM dokusho_memos WHERE user_id = :user_id AND read_date < :today ORDER BY RAND() LIMIT 1');
-$stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
-$stmt->bindValue(':today', date('Y-m-d'), PDO::PARAM_STR);
-$status = $stmt->execute();
-if ($status === false) {
-  exit('ごめんなさい。うまくいきませんでした。少し待ってから、もう一度ためしてください。');
+// 思い出す一冊を選んで、$remember に入れる
+// 忘れかけたころ（1週間・1か月・3か月・1年ほど前）の本があれば先に出し、なければ、くじ引きにする
+$times = [                                 // 出すころ => [何日前から, 何日前まで]
+  '1年ほど前'   => [350, 380],
+  '3か月ほど前' => [80, 110],
+  '1か月ほど前' => [25, 40],
+  '1週間ほど前' => [6, 10],
+];
+$other = (int)($_GET['other'] ?? 0);       // 「ほかの本にする」を押したとき、いま出ていた本の番号
+$olds = [];                                // きのうまでに読んだ本
+$dues = [];                                // そのうち、忘れかけたころの本
+foreach ($memos as $memo) {
+  $days = (int)round((strtotime(date('Y-m-d')) - strtotime($memo['read_date'])) / 86400);   // 読んでから何日たったか
+  if ($days < 1) continue;
+  $memo['when'] = '';
+  foreach ($times as $name => [$from, $to]) {
+    if ($days >= $from && $days <= $to) $memo['when'] = $name;
+  }
+  $olds[] = $memo;
+  if ($memo['when'] !== '') $dues[] = $memo;
 }
-$remember = $stmt->fetch(PDO::FETCH_ASSOC);
+if ($other > 0) {                          // ほかの本：いま出ていた本をのぞいて、全部の中からくじ引き
+  $dues = [];
+  $rest = array_filter($olds, fn($memo) => (int)$memo['id'] !== $other);
+  if ($rest !== []) $olds = $rest;
+}
+$from_here = $dues !== [] ? $dues : $olds;
+$remember = $from_here !== [] ? $from_here[array_rand($from_here)] : false;
 
 // 問い（$ask）とヒント（$hint）を決める
 $ask  = 'どんな本だったでしょう。';
@@ -133,7 +152,7 @@ if ($remember !== false) {
   <?php // 前に読んだ一冊を、思い出す ?>
   <?php if ($word === '' && $remember !== false): ?>
     <div class="remember">
-      <h2>前に読んだ一冊を、思い出す</h2>
+      <h2><?= h($remember['when'] !== '' ? $remember['when'] : '前') ?>に読んだ一冊を、思い出す</h2>
       <p class="book">『<?= h($remember['title']) ?>』</p>
       <p class="sub"><?= h($remember['author']) ?></p>
       <p class="ask"><?= h($ask) ?>ひと呼吸おいて、思い出してみましょう。</p>
@@ -145,13 +164,15 @@ if ($remember !== false) {
       <?php endif; ?>
       <div class="buttons">
         <button type="button" class="small" popovertarget="memo-<?= h($remember['id']) ?>">メモをひらく</button>
-        <a class="small" href="select.php">ほかの本にする</a>
+        <?php if (count($olds) > 1 || $other > 0): ?>
+          <a class="small" href="select.php?other=<?= h($remember['id']) ?>">ほかの本にする</a>
+        <?php endif; ?>
       </div>
     </div>
   <?php endif; ?>
 
   <?php if ($memos !== []): ?>
-    <p class="guide">表紙を押すと、メモがひらきます。直すのも、そこからできます。</p>
+    <p class="guide">表紙を押すと、メモがひらきます。修正も、そこからできます。</p>
   <?php endif; ?>
 
   <?php // ⑤ 月ごとの棚に、メモを本の表紙として並べる（foreach と h() を使う） ?>
@@ -201,7 +222,7 @@ if ($remember !== false) {
       <?php endif; ?>
       <div class="buttons">
         <button type="button" class="small main" popovertarget="memo-<?= h($memo['id']) ?>">とじる</button>
-        <a class="small" href="detail.php?id=<?= h($memo['id']) ?>">直す</a>
+        <a class="small" href="detail.php?id=<?= h($memo['id']) ?>">修正</a>
         <form method="POST" action="delete.php" onsubmit="return confirm('このメモを消しますか？ 消すと、元に戻せません。')">
           <input type="hidden" name="id" value="<?= h($memo['id']) ?>">
           <button type="submit" class="small danger">消す</button>

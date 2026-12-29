@@ -1,6 +1,6 @@
 <?php
 // 書く画面（Create の入口）
-// 「書きとめる」を押すと、入力した内容を insert.php に送る
+// 「保存する」を押すと、入力した内容を insert.php に送る
 require_once 'functions.php';
 $user_id = require_login();   // ログインしている人の会員番号（していなければ、ログインの画面へ）
 require_once 'sayings.php';
@@ -31,7 +31,7 @@ $saying = SAYINGS[$days % count(SAYINGS)];
   </header>
   <p class="today"><?= h($saying[0]) ?><span>― <?= h($saying[1]) ?></span></p>
   <h1>読んだ本のことを、書く</h1>
-  <p class="lead">本のタイトルだけでも大丈夫です。書いたら、いちばん下の「書きとめる」を押します。</p>
+  <p class="lead">本のタイトルだけでも大丈夫です。書いたら、いちばん下の「保存する」を押します。</p>
   <?php // ① フォームをはじめる（送り先は insert.php） ?>
   <form method="POST" action="insert.php" class="write" enctype="multipart/form-data">
 
@@ -100,8 +100,8 @@ $saying = SAYINGS[$days % count(SAYINGS)];
       <input type="text" id="utsushi_page" name="utsushi_page" maxlength="8">
     </div>
 
-  <?php // ⑤ 「書きとめる」ボタンと、フォームをとじる ?>
-  <button type="submit">書きとめる</button>
+  <?php // ⑤ 「保存する」ボタンと、フォームをとじる ?>
+  <button type="submit">保存する</button>
   </form>
   <footer class="foot"><a href="guide.php">使い方ガイド</a> <a href="privacy.php">プライバシーポリシー</a> <a href="contact.php">お問い合わせ</a></footer>
   <script src="write.js?v=6"></script>

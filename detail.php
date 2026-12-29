@@ -32,7 +32,7 @@ if ($memo === false) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ことのは図書館・読書メモ（PHP版）｜直す</title>
+  <title>ことのは図書館・読書メモ（PHP版）｜修正</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Antique+Soft&display=swap">
   <link rel="stylesheet" href="style.css?v=16">
   <link rel="stylesheet" href="koto.css?v=4">
@@ -47,7 +47,7 @@ if ($memo === false) {
     </nav>
     <p class="who"><?= h($_SESSION['name']) ?>さん <a href="logout.php">ログアウト</a></p>
   </header>
-  <h1>メモを直す</h1>
+  <h1>メモを修正</h1>
 
   <?php 
   
@@ -122,7 +122,7 @@ if ($memo === false) {
       <label for="utsushi_page">その文章のページ</label>
       <input type="text" id="utsushi_page" name="utsushi_page" maxlength="8" value="<?= h($memo['utsushi_page']) ?>">
     </div>
-    <button type="submit">直して、しまう</button>
+    <button type="submit">保存する</button>
   </form>
   <footer class="foot"><a href="guide.php">使い方ガイド</a> <a href="privacy.php">プライバシーポリシー</a> <a href="contact.php">お問い合わせ</a></footer>
   <script src="write.js?v=6"></script>
