@@ -45,6 +45,10 @@ $book = $stmt->fetch(PDO::FETCH_ASSOC);
   <p class="lead">本のタイトルだけでも大丈夫です。書いたら、いちばん下の「保存する」を押します。</p>
   <?php // ① フォームをはじめる（送り先は insert.php） ?>
   <form method="POST" action="insert.php" class="write" enctype="multipart/form-data">
+  <?php if ($book !== false): ?>
+    <?php // 積読リストから来たとき：本の番号もいっしょに送る（保存したら、積読リストから外すため） ?>
+    <input type="hidden" name="tsundoku_id" value="<?= h($book['id']) ?>">
+  <?php endif; ?>
 
   <?php // ② 本の情報（読んだ日・タイトル・著者・読んだ形） ?>
   <div class="field">

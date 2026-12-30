@@ -65,6 +65,13 @@ if ($status === false) {
   exit('ごめんなさい。うまくいきませんでした。少し待ってから、もう一度ためしてください。');
 }
 
+// 積読リストから来た本なら、積読リストから外す
+$tsundoku_id = (int)($_POST['tsundoku_id'] ?? 0);
+$stmt = $pdo->prepare('DELETE FROM dokusho_tsundoku WHERE id = :id AND user_id = :user_id');
+$stmt->bindValue(':id',      $tsundoku_id, PDO::PARAM_INT);
+$stmt->bindValue(':user_id', $user_id,     PDO::PARAM_INT);
+$stmt->execute();
+
 // ⑦ 読み返す画面へ移る
 // （画像をえらんだのに、しまえなかったときは、お知らせを付ける）
 $failed = ($_FILES['cover']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE && $cover === '';
