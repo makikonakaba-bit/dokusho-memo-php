@@ -23,7 +23,7 @@ $books = $stmt->fetchAll(PDO::FETCH_ASSOC);
   <title>ことのは図書館・読書メモ（PHP版）｜積読リスト</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Antique+Soft&display=swap">
   <link rel="icon" type="image/png" href="img/icon.png">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
   <header class="head">
@@ -37,7 +37,7 @@ $books = $stmt->fetchAll(PDO::FETCH_ASSOC);
   </header>
 
   <h1>積読リスト</h1>
-  <p class="lead">手もとにあって、まだ読んでいない本を並べておけます。</p>
+  <p class="lead">手もとにあって、まだ読んでいない本を並べておけます。読んだら「読み終わった」を押すと、メモを書けます。</p>
 
   <?php // ③ 本を足すフォーム（送り先は tsundoku_insert.php） ?>
   <form method="POST" action="tsundoku_insert.php" class="line-form">
@@ -50,7 +50,7 @@ $books = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <button type="submit">リストに足す</button>
   </form>
 
-  <?php // ④ 本を1冊ずつ並べる（「消す」は tsundoku_delete.php に番号を送る） ?>
+  <?php // ④ 本を1冊ずつ並べる（「読み終わった」は index.php に番号を送る） ?>
   <?php if ($books === []): ?>
     <p class="empty">まだ、本がありません。上の欄にタイトルを書いて、「リストに足す」を押してください。</p>
   <?php else: ?>
@@ -61,13 +61,26 @@ $books = $stmt->fetchAll(PDO::FETCH_ASSOC);
           <b><?= h($book['title']) ?></b>
           <span class="sub"><?= h($book['author']) ?></span>
         </div>
-        <form method="POST" action="tsundoku_delete.php" onsubmit="return confirm('この本を積読リストから消しますか？')">
-          <input type="hidden" name="id" value="<?= h($book['id']) ?>">
-          <button type="submit" class="small danger">消す</button>
-        </form>
+        <a class="small main" href="index.php?tsundoku=<?= h($book['id']) ?>">読み終わった</a>
       </li>
     <?php endforeach; ?>
   </ul>
+
+  <?php // ⑤ まちがえて足した本を消すところ（ふだんは、たたんでおく） ?>
+  <details class="tidy">
+    <summary>読まずに、リストから消す</summary>
+    <ul class="books">
+      <?php foreach ($books as $book): ?>
+        <li>
+          <div class="t"><b><?= h($book['title']) ?></b></div>
+          <form method="POST" action="tsundoku_delete.php" onsubmit="return confirm('この本を積読リストから消しますか？')">
+            <input type="hidden" name="id" value="<?= h($book['id']) ?>">
+            <button type="submit" class="small danger">消す</button>
+          </form>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+  </details>
   <?php endif; ?>
   <footer class="foot"><a href="guide.php">使い方ガイド</a> <a href="privacy.php">プライバシーポリシー</a> <a href="contact.php">お問い合わせ</a></footer>
 </body>

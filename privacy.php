@@ -10,7 +10,7 @@ require_once 'functions.php';
   <title>ことのは図書館・読書メモ（PHP版）｜プライバシーポリシー</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Antique+Soft&display=swap">
   <link rel="icon" type="image/png" href="img/icon.png">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
   <header class="head">

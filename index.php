@@ -8,7 +8,17 @@ require_once 'sayings.php';
 // 今日の言葉を選ぶ（2026年1月1日から何日たったかで決める）
 $days   = intdiv(strtotime('today') - strtotime('2026-01-01'), 60 * 60 * 24);
 $saying = SAYINGS[$days % count(SAYINGS)];  
+
+// 積読リストの「読み終わった」から来たとき、その本を取り出して $book に入れる
+$tsundoku_id = (int)($_GET['tsundoku'] ?? 0);
+$pdo  = db_conn();
+$stmt = $pdo->prepare('SELECT * FROM dokusho_tsundoku WHERE id = :id AND user_id = :user_id');
+$stmt->bindValue(':id',      $tsundoku_id, PDO::PARAM_INT);
+$stmt->bindValue(':user_id', $user_id,     PDO::PARAM_INT);
+$stmt->execute();
+$book = $stmt->fetch(PDO::FETCH_ASSOC);
 ?>
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -17,7 +27,7 @@ $saying = SAYINGS[$days % count(SAYINGS)];
   <title>ことのは図書館・読書メモ（PHP版）｜書く</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Antique+Soft&display=swap">
   <link rel="icon" type="image/png" href="img/icon.png">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
   <link rel="stylesheet" href="koto.css?v=4">
 </head>
 <body>
@@ -43,11 +53,11 @@ $saying = SAYINGS[$days % count(SAYINGS)];
   </div>
   <div class="field">
     <label for="title">本のタイトル<small>必ず書きます</small></label>
-    <input type="text" id="title" name="title" maxlength="200" required>
+    <input type="text" id="title" name="title" maxlength="200" value="<?= h($book['title'] ?? '') ?>" required>
   </div>
   <div class="field">
     <label for="author">著者</label>
-    <input type="text" id="author" name="author" maxlength="200">
+    <input type="text" id="author" name="author" maxlength="200" value="<?= h($book['author'] ?? '') ?>">
   </div>
   <div class="field" role="radiogroup" aria-labelledby="kind-name">
     <span class="name" id="kind-name">読んだ形</span>
